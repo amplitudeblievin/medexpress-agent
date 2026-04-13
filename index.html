@@ -1,0 +1,500 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Weight Loss Consultation | MedExpress</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+
+  <!-- Amplitude Browser SDK 2 -->
+  <script src="https://cdn.amplitude.com/script/e3ba67e2674d5fabbdcbd8f2cddcbf2a.js"></script>
+  <!-- Amplitude Experiment SDK -->
+  <script src="https://unpkg.com/@amplitude/experiment-js-client@1.15.5/dist/experiment.umd.js"></script>
+
+  <style>
+    :root {
+      --brand:          #006B54;
+      --brand-dark:     #004D3B;
+      --brand-light:    #00875A;
+      --bg:             #F5F5F5;
+      --white:          #FFFFFF;
+      --text:           #1A1A1A;
+      --text-secondary: #5F6368;
+      --border:         #E0E0E0;
+      --footer-bg:      #1C2B3A;
+      --footer-text:    #CBD5E1;
+      --trustpilot:     #00B07A;
+      --shadow:         0 2px 10px rgba(0,0,0,0.07);
+      --radius:         8px;
+      --radius-lg:      12px;
+    }
+
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: 'Roboto', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* ── HEADER ────────────────────────────────── */
+    header {
+      background: var(--white);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: 0 1px 5px rgba(0,0,0,0.06);
+    }
+    .header-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 24px;
+      height: 64px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .header-left { display: flex; align-items: center; gap: 20px; }
+
+    .logo { display: flex; align-items: center; text-decoration: none; }
+    .logo svg { height: 34px; width: auto; }
+
+    .trustpilot-badge {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 12px;
+      color: var(--text-secondary);
+      padding: 5px 10px;
+      background: #FAFAFA;
+      border: 1px solid var(--border);
+      border-radius: 5px;
+      white-space: nowrap;
+    }
+    .tp-stars { display: flex; gap: 2px; }
+    .tp-star {
+      width: 13px; height: 13px;
+      background: var(--trustpilot);
+      clip-path: polygon(50% 0%,61% 35%,98% 35%,68% 57%,79% 91%,50% 70%,21% 91%,32% 57%,2% 35%,39% 35%);
+    }
+    .tp-star.half { background: #ccc; }
+
+    nav { display: flex; align-items: center; gap: 2px; }
+    .nav-link {
+      font-size: 13.5px;
+      font-weight: 500;
+      color: var(--text);
+      text-decoration: none;
+      padding: 7px 12px;
+      border-radius: 5px;
+      transition: background .15s, color .15s;
+      white-space: nowrap;
+    }
+    .nav-link:hover { background: var(--bg); color: var(--brand); }
+    .nav-link.active { color: var(--brand); }
+
+    /* ── MAIN ───────────────────────────────────── */
+    main { flex: 1; padding: 44px 24px 64px; }
+
+    .consultation-wrapper {
+      max-width: 620px;
+      margin: 0 auto;
+    }
+
+    /* Progress */
+    .progress-section { margin-bottom: 32px; }
+    .progress-label {
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--text-secondary);
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      margin-bottom: 8px;
+    }
+    .progress-track {
+      height: 4px;
+      background: var(--border);
+      border-radius: 2px;
+      overflow: hidden;
+    }
+    .progress-fill {
+      height: 100%;
+      width: 12%;
+      background: var(--brand);
+      border-radius: 2px;
+    }
+
+    /* Consultation header */
+    .consultation-header { margin-bottom: 28px; }
+    .consult-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--brand);
+      background: #E6F5EF;
+      padding: 4px 11px;
+      border-radius: 20px;
+      margin-bottom: 12px;
+    }
+    .consult-title {
+      font-size: 25px;
+      font-weight: 700;
+      color: var(--text);
+      line-height: 1.3;
+    }
+    .consult-subtitle {
+      font-size: 14px;
+      color: var(--text-secondary);
+      margin-top: 6px;
+      line-height: 1.5;
+    }
+
+    /* Question cards */
+    .question-card {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 28px 30px;
+      box-shadow: var(--shadow);
+      margin-bottom: 16px;
+    }
+    .q-number {
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--text-secondary);
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      margin-bottom: 9px;
+    }
+    .question-text {
+      font-size: 17px;
+      font-weight: 500;
+      color: var(--text);
+      line-height: 1.5;
+      margin-bottom: 20px;
+      transition: color 0.2s;
+    }
+    .answer-options { display: flex; gap: 12px; flex-wrap: wrap; }
+    .answer-btn {
+      flex: 1;
+      min-width: 90px;
+      padding: 12px 20px;
+      border: 2px solid var(--border);
+      background: var(--white);
+      border-radius: var(--radius);
+      font-family: 'Roboto', sans-serif;
+      font-size: 15px;
+      font-weight: 500;
+      color: var(--text);
+      cursor: pointer;
+      transition: border-color .15s, background .15s, color .15s;
+      text-align: center;
+    }
+    .answer-btn:hover {
+      border-color: var(--brand);
+      color: var(--brand);
+      background: #F0FBF6;
+    }
+    .answer-btn.selected {
+      border-color: var(--brand);
+      background: var(--brand);
+      color: var(--white);
+    }
+
+    /* Info note */
+    .info-note {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      background: #EFF6FF;
+      border: 1px solid #BFDBFE;
+      border-radius: var(--radius);
+      padding: 14px 16px;
+      margin-top: 8px;
+      font-size: 13px;
+      color: #1E40AF;
+      line-height: 1.55;
+    }
+    .info-note svg { flex-shrink: 0; margin-top: 1px; }
+
+    /* Continue button */
+    .continue-section { margin-top: 24px; }
+    .continue-btn {
+      width: 100%;
+      padding: 15px;
+      background: var(--brand);
+      color: var(--white);
+      border: none;
+      border-radius: var(--radius);
+      font-family: 'Roboto', sans-serif;
+      font-size: 16px;
+      font-weight: 600;
+      cursor: pointer;
+      letter-spacing: 0.2px;
+      transition: background .15s;
+    }
+    .continue-btn:hover { background: var(--brand-dark); }
+
+    /* ── FOOTER ─────────────────────────────────── */
+    footer { background: var(--footer-bg); color: var(--footer-text); padding: 52px 24px 32px; }
+    .footer-inner { max-width: 1200px; margin: 0 auto; }
+    .footer-top {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr 1fr;
+      gap: 40px;
+      margin-bottom: 40px;
+    }
+    .footer-logo { margin-bottom: 14px; }
+    .footer-logo svg { height: 28px; }
+    .footer-desc { font-size: 13px; color: #94A3B8; line-height: 1.7; max-width: 260px; }
+    .footer-col-title {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--white);
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      margin-bottom: 14px;
+    }
+    .footer-links { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+    .footer-links a { font-size: 13px; color: #94A3B8; text-decoration: none; transition: color .15s; }
+    .footer-links a:hover { color: var(--white); }
+    .footer-divider { border: none; border-top: 1px solid rgba(255,255,255,0.08); margin-bottom: 24px; }
+    .footer-bottom { display: flex; justify-content: space-between; align-items: flex-start; gap: 20px; flex-wrap: wrap; }
+    .footer-legal { font-size: 12px; color: #64748B; line-height: 1.75; }
+    .footer-legal strong { color: #94A3B8; }
+    .footer-legal-links { display: flex; gap: 14px; flex-wrap: wrap; margin-top: 8px; }
+    .footer-legal-links a { font-size: 12px; color: #64748B; text-decoration: none; }
+    .footer-legal-links a:hover { color: #94A3B8; }
+
+    /* ── RESPONSIVE ─────────────────────────────── */
+    @media (max-width: 820px) {
+      nav .nav-link { display: none; }
+      .trustpilot-badge { display: none; }
+    }
+    @media (max-width: 640px) {
+      .header-inner { padding: 0 16px; height: 56px; }
+      main { padding: 24px 16px 48px; }
+      .question-card { padding: 20px; }
+      .consult-title { font-size: 20px; }
+      .footer-top { grid-template-columns: 1fr 1fr; gap: 28px; }
+    }
+    @media (max-width: 420px) {
+      .footer-top { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ── HEADER ── -->
+  <header>
+    <div class="header-inner">
+      <div class="header-left">
+        <a href="#" class="logo" aria-label="MedExpress home">
+          <svg viewBox="0 0 168 36" xmlns="http://www.w3.org/2000/svg">
+            <!-- Green pill icon -->
+            <rect x="0" y="6" width="24" height="24" rx="4" fill="#006B54"/>
+            <text x="4" y="23" font-family="Roboto,sans-serif" font-size="15" font-weight="700" fill="#fff">M</text>
+            <!-- Wordmark -->
+            <text x="30" y="25" font-family="Roboto,sans-serif" font-size="19" font-weight="700" fill="#006B54">med</text>
+            <text x="72" y="25" font-family="Roboto,sans-serif" font-size="19" font-weight="400" fill="#1A1A1A">express</text>
+          </svg>
+        </a>
+        <div class="trustpilot-badge">
+          <div class="tp-stars">
+            <div class="tp-star"></div>
+            <div class="tp-star"></div>
+            <div class="tp-star"></div>
+            <div class="tp-star"></div>
+            <div class="tp-star half"></div>
+          </div>
+          <span><strong>4.2/5</strong> &nbsp;·&nbsp; 45,892 reviews</span>
+        </div>
+      </div>
+      <nav aria-label="Main navigation">
+        <a href="#" class="nav-link">Erectile Dysfunction</a>
+        <a href="#" class="nav-link active">Weight Loss</a>
+        <a href="#" class="nav-link">Migraine</a>
+        <a href="#" class="nav-link">Period Delay</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- ── MAIN ── -->
+  <main>
+    <div class="consultation-wrapper">
+
+      <!-- Progress -->
+      <div class="progress-section">
+        <div class="progress-label">Step 1 of 8 — Eligibility Check</div>
+        <div class="progress-track"><div class="progress-fill"></div></div>
+      </div>
+
+      <!-- Consultation heading -->
+      <div class="consultation-header">
+        <div class="consult-badge">
+          <svg width="12" height="12" viewBox="0 0 12 12" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="6" cy="6" r="5.5" stroke="#006B54"/>
+            <path d="M3.5 6l1.8 1.8L8.5 4" stroke="#006B54" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          Mounjaro 2.5mg &nbsp;·&nbsp; Weight Loss
+        </div>
+        <h1 class="consult-title">Weight Loss Consultation</h1>
+        <p class="consult-subtitle">Answer a few questions so our clinical team can assess your suitability. This usually takes 3–5 minutes.</p>
+      </div>
+
+      <!-- Question 1 -->
+      <div class="question-card">
+        <div class="q-number">Question 1</div>
+        <div class="question-text" id="q1-text">Are you aged 18 to 74 years old?</div>
+        <div class="answer-options">
+          <button class="answer-btn" onclick="selectAnswer(this,'q1')">Yes</button>
+          <button class="answer-btn" onclick="selectAnswer(this,'q1')">No</button>
+        </div>
+      </div>
+
+      <!-- Question 2 -->
+      <div class="question-card">
+        <div class="q-number">Question 2</div>
+        <div class="question-text" id="q2-text">What sex were you registered with at birth?</div>
+        <div class="answer-options">
+          <button class="answer-btn" onclick="selectAnswer(this,'q2')">Female</button>
+          <button class="answer-btn" onclick="selectAnswer(this,'q2')">Male</button>
+        </div>
+      </div>
+
+      <!-- Confidentiality note -->
+      <div class="info-note">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="8" cy="8" r="7.5" stroke="#1E40AF"/>
+          <path d="M8 7v4M8 5h.01" stroke="#1E40AF" stroke-width="1.3" stroke-linecap="round"/>
+        </svg>
+        Your answers are reviewed by our UK-registered clinicians to confirm suitability. All information is kept strictly confidential and protected under UK data law.
+      </div>
+
+      <!-- Continue -->
+      <div class="continue-section">
+        <button class="continue-btn">Continue</button>
+      </div>
+
+    </div>
+  </main>
+
+  <!-- ── FOOTER ── -->
+  <footer>
+    <div class="footer-inner">
+      <div class="footer-top">
+
+        <div>
+          <div class="footer-logo">
+            <svg viewBox="0 0 168 32" xmlns="http://www.w3.org/2000/svg">
+              <rect x="0" y="4" width="22" height="22" rx="4" fill="#00875A"/>
+              <text x="3.5" y="20" font-family="Roboto,sans-serif" font-size="14" font-weight="700" fill="#fff">M</text>
+              <text x="28" y="22" font-family="Roboto,sans-serif" font-size="17" font-weight="700" fill="#fff">med</text>
+              <text x="66" y="22" font-family="Roboto,sans-serif" font-size="17" font-weight="400" fill="#CBD5E1">express</text>
+            </svg>
+          </div>
+          <p class="footer-desc">Regulated UK online pharmacy providing safe, convenient access to prescription medication and healthcare consultations.</p>
+        </div>
+
+        <div>
+          <div class="footer-col-title">Clinics</div>
+          <ul class="footer-links">
+            <li><a href="#">Weight Loss</a></li>
+            <li><a href="#">Erectile Dysfunction</a></li>
+            <li><a href="#">Migraine</a></li>
+            <li><a href="#">Period Delay</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <div class="footer-col-title">Help</div>
+          <ul class="footer-links">
+            <li><a href="#">Help with recent order</a></li>
+            <li><a href="#">Visit help centre</a></li>
+            <li><a href="#">Contact us</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <div class="footer-col-title">Sites</div>
+          <ul class="footer-links">
+            <li><a href="#">MedExpress Germany</a></li>
+            <li><a href="#">MedExpress Canada</a></li>
+          </ul>
+        </div>
+
+      </div>
+      <hr class="footer-divider">
+      <div class="footer-bottom">
+        <div class="footer-legal">
+          <strong>MedExpress Enterprises Ltd</strong> &copy; 2026 &nbsp;·&nbsp; Company No. 08805262 &nbsp;·&nbsp; VAT GB410090946<br>
+          Unit H, Ashbourne Drive, Leamington Spa, England, CV31 3SS<br>
+          DUNS: 21-978-4663 &nbsp;·&nbsp; Pharmacy No. 9012633
+          <div class="footer-legal-links">
+            <a href="#">Terms &amp; Conditions</a>
+            <a href="#">Privacy Policy</a>
+            <a href="#">Cookie Policy</a>
+            <a href="#">Regulation</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Debug badge -->
+  <div id="exp-debug" style="position:fixed;bottom:14px;right:14px;background:rgba(0,0,0,0.75);color:#aaa;font:11px/1 monospace;padding:8px 12px;border-radius:6px;z-index:9999;border:1px solid rgba(255,255,255,0.1);">Loading…</div>
+
+  <script>
+    // Answer selection
+    function selectAnswer(btn, group) {
+      btn.closest('.answer-options').querySelectorAll('.answer-btn').forEach(function(b) {
+        b.classList.remove('selected');
+      });
+      btn.classList.add('selected');
+    }
+
+    // Amplitude init
+    amplitude.init('e3ba67e2674d5fabbdcbd8f2cddcbf2a', {
+      fetchRemoteConfig: true,
+      autocapture: true
+    });
+
+    // A/B experiment
+    (async function () {
+      try {
+        const experiment = Experiment.initializeWithAmplitudeAnalytics('client-FZXDY7CjmseQr3M4Wjrciuxsz957faW2');
+        await experiment.fetch();
+        const variant = experiment.variant('template-agent');
+        const v = variant.value || 'control';
+
+        document.getElementById('exp-debug').textContent = 'Variant: ' + v;
+
+        if (v === 'treatment') {
+          // Treatment: make the text of the 2 questions purple
+          document.querySelectorAll('.question-text').forEach(function(el) {
+            el.style.color = '#7C3AED';
+          });
+        }
+
+        amplitude.track('Experiment Viewed', {
+          experiment_key: 'template-agent',
+          variant: v
+        });
+      } catch (e) {
+        console.warn('Experiment error:', e);
+        document.getElementById('exp-debug').textContent = 'Experiment: error';
+      }
+    })();
+  </script>
+
+</body>
+</html>
